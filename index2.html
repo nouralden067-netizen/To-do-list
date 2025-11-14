@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks completed</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui;
+        }
+
+        body {
+            background: linear-gradient(135deg, #161616, #1a237e);
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+
+        header {
+            background: #1a237e;
+            height: 50px;
+            width: 100%;
+            box-shadow: -2px 0px 3px 2px #00000041;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        header div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        header div a {
+            text-decoration: none;
+            color: #fff;
+            padding: 10px 20px;
+            transition: 0.3s;
+            border-radius: 20px;
+            font-size: 15px;
+        }
+
+        header div a:hover {
+            background: black;
+            color: #fff;
+        }
+
+        .tasks {
+            width: 90%;
+            max-width: 450px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 14px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: 0.3s;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .task:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 10px #0000004a;
+        }
+
+        .textBox p {
+            font-size: 16px;
+            word-wrap: break-word;
+        }
+
+        .date {
+            font-size: 12px;
+            color: #cfcfcf;
+            margin-top: 4px;
+        }
+
+        .delete {
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .delete:hover {
+            transform: scale(1.25);
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 25px;
+            background: #ff0033;
+            border: none;
+            color: #fff;
+            font-size: 17px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+        }
+
+        button:hover {
+            background: #d6002b;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            header div {
+                max-width: 95%;
+                flex-wrap: wrap;
+            }
+
+            header div a {
+                padding: 8px 12px;
+                font-size: 14px;
+                margin: 2px;
+            }
+
+            .tasks {
+                width: 95%;
+            }
+
+            .task {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                padding: 12px;
+            }
+
+            .task .delete {
+                font-size: 20px;
+            }
+
+            button {
+                width: 90%;
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header div {
+                max-width: 90%;
+            }
+
+            .task p {
+                word-break: break-word;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <a href="index.html">
+                <p>Home</p>
+            </a>
+            <a href="index2.html">
+                <p>Tasks completed</p>
+            </a>
+            <a href="index3.html">
+                <p>Deleted tasks</p>
+            </a>
+        </div>
+    </header>
+
+    <script>
+        let container = document.createElement("div");
+        container.className = "tasks";
+        document.body.appendChild(container);
+
+        let completedTasks = JSON.parse(localStorage.getItem("completed")) || [];
+
+        function showCompleted() {
+            container.innerHTML = "";
+
+            completedTasks.forEach((task, index) => {
+                let div = document.createElement("div");
+                div.className = "task";
+
+                div.innerHTML = `
+                    <div class="textBox">
+                        <p>${task.text}</p>
+                        <span class="date">${task.date}</span>
+                    </div>
+                    <span class="delete">✖</span>
+                `;
+
+                div.querySelector(".delete").onclick = () => {
+                    completedTasks.splice(index, 1);
+                    localStorage.setItem("completed", JSON.stringify(completedTasks));
+                    showCompleted();
+                };
+
+                container.appendChild(div);
+            });
+        }
+
+        showCompleted();
+
+        let btn = document.createElement("button");
+        btn.textContent = "Delete all";
+        document.body.appendChild(btn);
+
+        btn.onclick = () => {
+            if (confirm("Do you want to delete all completed tasks?")) {
+                completedTasks = [];
+                localStorage.setItem("completed", JSON.stringify(completedTasks));
+                showCompleted();
+            }
+        };
+    </script>
+
+</body>
+
+</html>

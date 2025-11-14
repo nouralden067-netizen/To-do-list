@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui;
+}
+
+body {
+    background: linear-gradient(135deg, #161616, #1a237e);
+    min-height: 100vh;
+}
+
+header {
+    background: #1a237e;
+    height: 50px;
+    width: 100%;
+    box-shadow: -2px 0px 3px 2px #00000041;
+}
+
+header div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+header div a {
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 20px;
+    transition: 0.3s;
+    border-radius: 20px;
+}
+
+header div a:hover {
+    background: black;
+    color: #fff;
+}
+
+.form {
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    margin: 50px auto;
+    background: #ffffff1a;
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00000033;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid #ffffff33;
+    animation: fade 0.8s ease-in-out;
+}
+
+.form input {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #ffffff33;
+    color: #fff;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.form input:focus {
+    background: #ffffff59;
+    transform: scale(1.03);
+}
+
+.form button {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00d4ff, #007bff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.form button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #0099ffb3;
+}
+
+.tasks {
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task {
+    background: #ffffff33;
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 16px;
+    align-items: center;
+}
+
+.task .delete,
+.task .check {
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.task .date {
+    font-size: 12px;
+    color: #c3c3c3;
+    margin-top: 3px;
+    display: block;
+}
+
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #00000099;
+    backdrop-filter: blur(3px);
+    z-index: 1;
+    animation: fadeIn 0.3s forwards;
+}
+
+#Congratulations {
+    display: none;
+    padding: 10px;
+    border-radius: 20px;
+    text-align: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    background: #1a237e;
+    width: 90%;
+    max-width: 400px;
+    height: 200px;
+    color: #fff;
+    box-shadow: 0 0 10px #ffffff6a;
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+    animation: popupOpen 0.4s forwards;
+}
+
+#Congratulations h2 {
+    margin-bottom: 50px;
+}
+
+#Congratulations button {
+    border: none;
+    margin-top: 50px;
+    width: 70px;
+    height: 30px;
+    border-radius: 30px;
+    background: #00d4ff;
+    color: #fff;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+#Congratulations button:hover {
+    background: #007bff;
+    box-shadow: 0px 0px 3px 2px #00d4ff;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popupOpen {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes popupClose {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .form {
+        width: 95%;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .form input,
+    .form button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .tasks {
+        width: 95%;
+    }
+
+    .task {
+        font-size: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .task .delete,
+    .task .check {
+        font-size: 20px;
+    }
+
+    #Congratulations {
+        width: 90%;
+        height: auto;
+        padding: 20px;
+    }
+
+    #Congratulations h2 {
+        margin-bottom: 20px;
+        font-size: 18px;
+    }
+
+    #Congratulations button {
+        width: 60px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    header div {
+        max-width: 90%;
+        flex-wrap: wrap;
+    }
+
+    header div a {
+        padding: 8px 12px;
+        font-size: 14px;
+        margin: 2px;
+    }
+
+    .task p {
+        word-break: break-word;
+    }
+}
